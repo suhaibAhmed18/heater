@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sevenhillsheating.example/sitemap.xml

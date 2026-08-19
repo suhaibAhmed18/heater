@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/**
+ * DESIGN TOKENS — direction "Homefort" (see docs/design.md).
+ *
+ * Navy ground ink, one orange signal, one warm cream band, sharp corners, soft wide
+ * shadows. Naming is by ROLE so components never hard-code a hue:
+ *   bg / surface / surface-2 / surface-3  — page ground and raised levels
+ *   ink / ink-2 / ink-3                    — text: primary, secondary, muted
+ *   line / line-strong                     — hairlines, then interactive boundaries
+ *   accent / accent-bright / accent-ink    — the ONE brand signal
+ *   dark / dark-ink / dark-ink-2           — the committed navy field (bands + footer)
+ *   danger / danger-bg                     — validation only
+ *
+ * TWO ORANGES, and the split is not cosmetic. `--color-accent` (#c53f0c) is the only orange
+ * allowed to carry or sit behind text below 24px — it measures 5.13:1 on white and 5.13:1
+ * under white button text. `--color-accent-bright` (#ec5311) is the vivid brand orange and is
+ * restricted to fills, icon glyphs, rules and display text ≥ 24px (3.61:1 on white ≥ the 3:1
+ * large-text floor). The reference theme uses one bright orange everywhere and fails AA on
+ * every button and eyebrow; this split keeps the look and passes.
+ *
+ * Every pair below is mirrored in src/styles/tokens.ts and asserted by src/test/tokens.test.ts.
+ */
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f2ed; /* the warm cream band — alternates with white */
+  --color-surface-3: #f4eee8; /* inset wells and inputs. INK ONLY — never accent or line-strong */
+
+  --color-ink: #0f2c49; /* navy carries body copy too, exactly as the reference does */
+  --color-ink-2: #3f5772;
+  --color-ink-3: #4e6580; /* 6.00:1 on bg, 4.99:1 on surface-3 */
+
+  --color-line: #e6ded5; /* warm decorative hairline */
+  --color-line-strong: #7b8ea3; /* 3.37:1 on bg — interactive boundaries (WCAG 1.4.11) */
+
+  --color-accent: #c53f0c; /* text-safe orange: buttons, links, eyebrows, prices */
+  --color-accent-hover: #a83408;
+  --color-accent-ink: #ffffff; /* 5.13:1 on accent */
+  --color-accent-bright: #ec5311; /* vivid brand orange — fills, icons, display text ≥ 24px */
+  --color-accent-soft: #fdf0e9;
+  --color-accent-on-dark: #ff7a45; /* 5.50:1 on the navy field */
+
+  --color-dark: #0f2c49; /* the same navy as ink — one colour, two jobs */
+  --color-dark-2: #17395c; /* raised panels inside the navy field */
+  --color-dark-ink: #ffffff;
+  --color-dark-ink-2: #b8c8d8; /* 8.32:1 on dark */
+  --color-dark-line: #24486b;
+
+  --color-star: #bd7b0c; /* rating glyphs; always accompanied by the numeric value in text */
+
+  --color-danger: #b3123a;
+  --color-danger-bg: #fdeef1;
+
+  --font-display: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+
+  /* Sharp. The reference has exactly one radius that matters and it is zero; circles and the
+     occasional pill are the only exceptions, and they are shapes, not softened rectangles. */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 999px;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Diffuse, directionless, warm-navy. Never a drop shadow with an offset. */
+  --shadow-card: 0 0 25px rgb(15 44 73 / 0.08);
+  --shadow-float: 0 0 55px rgb(15 44 73 / 0.13);
+  --shadow-ticket: 0 0 55px rgb(15 44 73 / 0.13);
+
+  /* Fluid type scale — docs/design.md §2.1 */
+  --text-display: clamp(2.75rem, 1.4rem + 5.2vw, 5.625rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.015em;
+  --text-h1: clamp(2.5rem, 1.35rem + 4.4vw, 5rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.015em;
+  --text-price: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --text-price--line-height: 1;
+  --text-price--letter-spacing: -0.02em;
+  --text-h2: clamp(2rem, 1.28rem + 2.75vw, 3.375rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: 0em;
+  --text-lead: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lead--line-height: 1.78;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.18em;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    /* Every price, kW figure, guarantee year and review count aligns in a column. */
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-bg font-body text-ink-2 antialiased;
+    font-size: 1rem;
+    line-height: 1.78;
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display text-ink;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* The hero and the big band headings run at 700 — Barlow's 600 gets thin above ~60px. */
+  h1 {
+    font-weight: 700;
+  }
+
+  p, li, dd, blockquote {
+    text-wrap: pretty;
+  }
+
+  img, video, svg {
+    max-inline-size: 100%;
+    block-size: auto;
+    display: block;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Visible focus everywhere, on every ground. Never `outline: none` without a replacement. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-bg);
+  }
+
+  /* On the navy field the text orange measures 2.59:1; swap to accent-on-dark (5.50:1). */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-accent-on-dark);
+    box-shadow: 0 0 0 4px var(--color-dark);
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-display text-eyebrow font-semibold uppercase text-accent;
+  }
+
+  .prose-measure {
+    max-inline-size: 66ch;
+  }
+
+  /**
+   * The ghost word: the section's one-word subject set enormous, in outline only, sitting
+   * behind the heading. Decorative and aria-hidden — the same word is always in the eyebrow.
+   * Painted with -webkit-text-stroke because a real outline keeps the band airy where a
+   * tinted fill would muddy it.
+   */
+  .ghost-word {
+    @apply pointer-events-none select-none font-display font-bold uppercase;
+    font-size: clamp(4.5rem, 1rem + 14vw, 11rem);
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-line);
+  }
+
+  .ghost-word-dark {
+    -webkit-text-stroke-color: var(--color-dark-line);
+  }
+
+  /** The leader rule between a price-menu item and its number. */
+  .leader {
+    background-image: linear-gradient(to right, var(--color-line) 0 100%);
+    background-position: 0 50%;
+    background-repeat: repeat-x;
+    background-size: 100% 1px;
+  }
+}
+
+@utility hit-target {
+  /* ≥ 44×44 CSS px hit area for small visual controls without changing layout. */
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    min-width: 44px;
+    min-height: 44px;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@layer components {
+  /**
+   * A drafting grid, faint, fading out towards the bottom right. It is the one texture on the
+   * site and it exists to stop the largest cream band reading as an empty rectangle behind a
+   * grid of white cards. Two gradients and a mask — no image request, no layout cost.
+   */
+  .blueprint::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 88px 88px;
+    opacity: 0.7;
+    -webkit-mask-image: linear-gradient(to bottom right, black, transparent 62%);
+    mask-image: linear-gradient(to bottom right, black, transparent 62%);
+  }
+}

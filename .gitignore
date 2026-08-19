@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.audit/
+.vite/
+*.tsbuildinfo
+*.log
+.DS_Store

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 1 — Plain Answer (minimal-airy) · Seven Hills Heating</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --surface-2:#f7f5f1; --surface-3:#efece6;
+    --ink:#14161a; --ink-2:#3f444c; --ink-3:#5b6068;
+    --line:#e4e1db; --line-strong:#8a8f97;
+    --accent:#b1461b; --accent-hover:#a03f17; --accent-ink:#ffffff; --accent-soft:#f6e7de;
+    --dark:#15181c; --dark-2:#1f2328; --dark-ink:#f4f2ee; --dark-ink-2:#b3b8c0; --dark-line:#2d3238;
+    --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body:"DM Sans", system-ui, "Segoe UI", sans-serif;
+    --r-sm:6px; --r-md:12px; --r-lg:20px; --pill:999px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-0.03em;line-height:1;text-wrap:balance;font-variation-settings:"opsz" 96}
+  a{color:inherit}
+  .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+  @media (max-width:640px){.wrap{width:min(1240px,100% - 32px)}}
+  .eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.35rem;border-radius:var(--pill);font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;transition:background .25s var(--ease),transform .25s var(--ease)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+  .btn svg{width:18px;height:18px}
+  .btn{white-space:nowrap}
+  @media (max-width:640px){.nav .btn{padding:0 1rem;min-height:44px;font-size:.92rem}}
+  /* header */
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:1rem}
+  .wordmark{display:flex;align-items:center;gap:.65rem;font-family:var(--display);font-weight:600;letter-spacing:-0.02em;font-size:1.25rem;text-decoration:none}
+  .wordmark svg{width:34px;height:22px}
+  .wordmark small{display:block;font-family:var(--body);font-weight:500;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:1px}
+  .nav ul{display:flex;gap:1.75rem;list-style:none;font-size:.95rem;font-weight:500;color:var(--ink-2)}
+  .nav .phone{font-weight:600;text-decoration:none;font-size:.95rem}
+  .nav .cta{display:flex;align-items:center;gap:1.25rem}
+  @media (max-width:900px){.nav ul{display:none}.nav .phone{display:none}}
+  .wordmark span{white-space:nowrap}
+  @media (max-width:640px){.wordmark small{display:none}.wordmark{font-size:1.1rem}.btn .long{display:none}}
+  /* hero */
+  .hero{padding:72px 0 64px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,1.4rem + 5.2vw,6rem);max-width:12ch}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lead{font-size:clamp(1.05rem,1rem + .4vw,1.3rem);color:var(--ink-2);max-width:44ch;margin-top:1.4rem}
+  .starter{margin-top:2rem;padding:1.35rem;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface-2)}
+  .starter .q{font-family:var(--display);font-weight:500;font-size:1.15rem;letter-spacing:-0.01em;font-variation-settings:"opsz" 24}
+  .starter .q span{color:var(--ink-3);font-family:var(--body);font-weight:500;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-right:.75rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+  .chip{min-height:44px;padding:0 1.05rem;border-radius:var(--pill);border:1px solid var(--line-strong);background:var(--bg);font-weight:500;font-size:.95rem;display:inline-flex;align-items:center;cursor:pointer}
+  .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .starter .go{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.1rem;flex-wrap:wrap}
+  .starter .go small{color:var(--ink-3);font-size:.85rem}
+  .trust{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem;font-size:.9rem;color:var(--ink-2)}
+  .trust b{color:var(--ink);font-weight:600}
+  .trust span{display:inline-flex;align-items:center;gap:.45rem}
+  .trust svg{width:16px;height:16px;color:var(--accent)}
+  /* product figure */
+  .figure{position:relative;background:var(--surface-2);border-radius:var(--r-lg);aspect-ratio:5/6;display:grid;place-items:center;overflow:hidden}
+  .figure .boiler{width:54%;aspect-ratio:3/4.4;background:#fdfdfc;border-radius:14px;box-shadow:0 30px 60px -30px rgba(20,22,26,.35),0 2px 0 rgba(20,22,26,.06);position:relative}
+  .figure .boiler::before{content:"";position:absolute;left:14%;right:14%;top:12%;height:9%;border-radius:6px;background:var(--surface-3)}
+  .figure .boiler::after{content:"";position:absolute;left:38%;right:38%;top:14.5%;height:4%;border-radius:4px;background:var(--dark);opacity:.85}
+  .figure .boiler i{position:absolute;bottom:0;left:0;right:0;height:9%;border-radius:0 0 14px 14px;background:linear-gradient(#fdfdfc,#eeeae3)}
+  .tag{position:absolute;left:24px;bottom:24px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:.8rem 1rem;box-shadow:0 12px 30px -18px rgba(20,22,26,.4)}
+  .tag .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .tag .v{font-family:var(--display);font-size:1.7rem;font-weight:600;letter-spacing:-0.03em;line-height:1.05}
+  .tag .v small{font-family:var(--body);font-size:.85rem;font-weight:500;color:var(--ink-3);letter-spacing:0}
+  .caption{position:absolute;right:24px;top:24px;font-size:.72rem;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+  @media (max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding:44px 0 40px}.figure{aspect-ratio:4/3}.figure .boiler{width:30%;translate:0 -12%}}
+  /* how it works rail */
+  .section{padding:88px 0}
+  .section.alt{background:var(--surface-2)}
+  .section h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.2rem);max-width:20ch}
+  .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;position:relative}
+  .rail::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:var(--line-strong);opacity:.6}
+  .step{position:relative;padding-top:64px}
+  .step .n{position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line-strong);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1.05rem}
+  .step:first-child .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .step h3{font-size:1.5rem;font-variation-settings:"opsz" 30}
+  .step p{color:var(--ink-2);margin-top:.6rem;max-width:34ch}
+  @media (max-width:760px){.rail{grid-template-columns:1fr;gap:1.6rem}.rail::before{top:0;bottom:0;left:22px;right:auto;width:1px;height:auto}.step{padding-top:0;padding-left:64px}}
+  /* price ticket card */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+  .ticket{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.6rem;display:flex;flex-direction:column;gap:1rem;position:relative}
+  .ticket.rec{border-color:var(--ink);box-shadow:0 30px 60px -40px rgba(20,22,26,.35)}
+  .ticket .flag{position:absolute;top:-13px;left:1.6rem;background:var(--accent);color:var(--accent-ink);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:.35rem .7rem;border-radius:var(--pill)}
+  .ticket .name{font-family:var(--display);font-size:1.25rem;font-weight:600;letter-spacing:-0.02em;font-variation-settings:"opsz" 30}
+  .ticket .model{color:var(--ink-3);font-size:.9rem;margin-top:.15rem}
+  .ticket .price{font-family:var(--display);font-size:3rem;font-weight:500;letter-spacing:-0.04em;line-height:1;margin-top:.25rem}
+  .ticket .price small{font-family:var(--body);font-size:.9rem;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-left:.35rem}
+  .ticket .month{color:var(--ink-2);font-size:.95rem}
+  .ticket .month b{color:var(--ink);font-weight:600}
+  .ticket ul{list-style:none;display:grid;gap:.5rem;font-size:.95rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:1rem}
+  .ticket li{display:flex;gap:.6rem;align-items:flex-start}
+  .ticket li svg{width:18px;height:18px;flex:none;color:var(--accent);margin-top:2px}
+  .ticket .yrs{display:flex;align-items:baseline;gap:.4rem;border-top:1px solid var(--line);padding-top:1rem}
+  .ticket .yrs b{font-family:var(--display);font-size:2rem;font-weight:500;letter-spacing:-0.03em}
+  .ticket .yrs span{color:var(--ink-3);font-size:.9rem}
+  .ticket .btn{margin-top:auto;justify-content:center}
+  @media (max-width:900px){.cards{grid-template-columns:1fr}}
+  /* form field */
+  .field{max-width:440px;margin-top:2rem}
+  .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.45rem}
+  .field .row{display:flex;gap:.6rem}
+  .field input{flex:1;min-height:52px;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:0 1rem;font:inherit;font-size:1.05rem;background:var(--bg);color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+  .field input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .field .hint{font-size:.85rem;color:var(--ink-3);margin-top:.5rem}
+  /* footer */
+  footer{background:var(--dark);color:var(--dark-ink);padding:56px 0 32px;margin-top:88px}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+  .foot .wordmark{color:var(--dark-ink)}
+  .foot .wordmark small{color:var(--dark-ink-2)}
+  .foot p{color:var(--dark-ink-2);font-size:.9rem;max-width:36ch;margin-top:1rem}
+  .foot h4{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dark-ink-2);font-weight:600;margin-bottom:.9rem}
+  .foot ul{list-style:none;display:grid;gap:.5rem;font-size:.95rem}
+  .legal{border-top:1px solid var(--dark-line);margin-top:2.5rem;padding-top:1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--dark-ink-2)}
+  @media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+  .foot>*{min-width:0}.foot p{max-width:min(36ch,100%)}.field input{min-width:0}
+  /* spec notes */
+  .spec{background:var(--surface-3);padding:56px 0;border-top:1px solid var(--line)}
+  .spec h2{font-size:1.6rem}
+  .spec p{max-width:72ch;margin-top:1rem;color:var(--ink-2)}
+  table{border-collapse:collapse;width:100%;margin-top:1.5rem;font-size:.9rem;background:var(--bg);border-radius:var(--r-md);overflow:hidden}
+  th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid var(--line);vertical-align:middle;margin-right:.5rem}
+  .pass{color:#1f6b3a;font-weight:600}.fail{color:#b3202a;font-weight:700}.large{color:var(--ink-3)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.grid2>*{min-width:0}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:var(--bg);padding:.1em .35em;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#">
+      <svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 20 5 8l4 8 4-13 4 10 4-13 4 12 4-6 3 14"/></svg>
+      <span>Seven Hills Heating<small>Gas Safe registered · Sheffield</small></span>
+    </a>
+    <ul><li>New boilers</li><li>Service &amp; repair</li><li>Central heating</li><li>Heat-pump ready</li><li>Reviews</li></ul>
+    <div class="cta">
+      <a class="phone" href="tel:+441144960842">0114 496 0842</a>
+      <a class="btn btn-primary" href="#">Get <span class="long">my&nbsp;</span>fixed price</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">New boiler · Sheffield &amp; the Peak fringe</p>
+      <h1 style="margin-top:.8rem">A fixed price for your new boiler. <em>In two minutes.</em></h1>
+      <p class="lead">Answer six questions about your house, pick a boiler, choose an install day. Priced by a Sheffield engineer, not an algorithm — and the price on the screen is the price on the invoice.</p>
+
+      <div class="starter" role="group" aria-labelledby="q1">
+        <p class="q" id="q1"><span>1 of 6</span>What kind of home is it?</p>
+        <div class="chips">
+          <button class="chip" aria-pressed="false">Flat</button>
+          <button class="chip" aria-pressed="true">Terrace</button>
+          <button class="chip" aria-pressed="false">Semi-detached</button>
+          <button class="chip" aria-pressed="false">Detached</button>
+          <button class="chip" aria-pressed="false">Bungalow</button>
+        </div>
+        <div class="go">
+          <small>No home visit · no hidden extras · no salesman</small>
+          <a class="btn btn-primary" href="#">Next question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <p class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><b>4.9</b>&nbsp;from 612 Sheffield reviews</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><b>Gas Safe</b>&nbsp;registered engineers</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><b>Up to 12 years</b>&nbsp;guarantee</span>
+      </p>
+    </div>
+
+    <figure class="figure" aria-label="Product photograph: combi boiler on a plain paper ground">
+      <span class="caption">Combi · 30 kW · wall-hung</span>
+      <div class="boiler"><i></i></div>
+      <div class="tag"><div class="k">Combi boilers, fitted</div><div class="v">from £1,895 <small>or £79/mo · 0% APR</small></div></div>
+    </figure>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 style="margin-top:.8rem">You answer. You pick. We fit. That's the whole process.</h2>
+      <div class="rail">
+        <div class="step"><div class="n">1</div><h3>You answer</h3><p>Six questions about your home — property, bedrooms, bathrooms, what you have now. Two minutes, no phone call.</p></div>
+        <div class="step"><div class="n">2</div><h3>You pick</h3><p>Three fixed prices, sized for your house. Every one includes flue, filter, controls, chemical flush and disposal of the old boiler.</p></div>
+        <div class="step"><div class="n">3</div><h3>We fit</h3><p>Choose a day — often within the week. One of our four named engineers arrives at 8, finishes by mid-afternoon, and registers your guarantee.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Fixed prices for a 3-bed semi · 1 bathroom · like-for-like combi swap</p>
+      <h2 style="margin-top:.8rem">Three prices. Everything included.</h2>
+      <div class="cards">
+        <article class="ticket">
+          <div><div class="name">Essential</div><div class="model">Ideal Logic Max Combi 30</div></div>
+          <div class="price">£1,895<small>fitted, inc. VAT</small></div>
+          <div class="month">or <b>£79/month</b> · 24 months · 0% APR</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Flue, filter &amp; wireless thermostat</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Chemical flush &amp; inhibitor</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Old boiler removed &amp; recycled</li>
+          </ul>
+          <div class="yrs"><b>10</b><span>year manufacturer guarantee</span></div>
+          <a class="btn btn-ghost" href="#">Pick Essential</a>
+        </article>
+        <article class="ticket rec">
+          <span class="flag">Most chosen</span>
+          <div><div class="name">Recommended</div><div class="model">Vaillant ecoTEC Plus 832</div></div>
+          <div class="price">£2,340<small>fitted, inc. VAT</small></div>
+          <div class="month">or <b>£98/month</b> · 24 months · 0% APR</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Everything in Essential</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Smart thermostat, app-controlled</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Power-flush of the whole system</li>
+          </ul>
+          <div class="yrs"><b>12</b><span>year manufacturer guarantee</span></div>
+          <a class="btn btn-primary" href="#">Pick Recommended</a>
+        </article>
+        <article class="ticket">
+          <div><div class="name">Best</div><div class="model">Worcester Bosch Greenstar 8000 Life 35</div></div>
+          <div class="price">£2,890<small>fitted, inc. VAT</small></div>
+          <div class="month">or <b>£121/month</b> · 24 months · 0% APR</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Everything in Recommended</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Higher flow rate for two showers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Two annual services included</li>
+          </ul>
+          <div class="yrs"><b>12</b><span>year manufacturer guarantee</span></div>
+          <a class="btn btn-ghost" href="#">Pick Best</a>
+        </article>
+      </div>
+
+      <div class="field">
+        <label for="pc">Your postcode</label>
+        <div class="row"><input id="pc" name="postcode" placeholder="S7 1FR" autocomplete="postal-code" inputmode="text"><a class="btn btn-primary" href="#">Check</a></div>
+        <p class="hint">We fit across Sheffield, Rotherham, Chesterfield, Barnsley and the Hope Valley. Postcode only sets your install-day availability.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="wordmark" href="#"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 20 5 8l4 8 4-13 4 10 4-13 4 12 4-6 3 14"/></svg><span>Seven Hills Heating<small>Seven Hills Heating Ltd · est. 2011</small></span></a>
+        <p>Unit 4, Abbeydale Works, 452 Abbeydale Road, Sheffield S7 1FR. Gas Safe registered — registration number on every engineer's ID card. 24-hour breakdown line: 0114 496 0842.</p>
+      </div>
+      <div><h4>Boilers</h4><ul><li>Fixed-price combi</li><li>System boilers</li><li>Back-boiler conversion</li><li>Finance</li></ul></div>
+      <div><h4>Heating</h4><ul><li>Boiler service £85</li><li>Repairs</li><li>Radiators &amp; power-flush</li><li>Heat-pump ready</li></ul></div>
+      <div><h4>Company</h4><ul><li>Our engineers</li><li>612 reviews</li><li>Areas we cover</li><li>Contact</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Seven Hills Heating Ltd. Sample content — see docs/content-to-supply.md.</span><span>Price Promise · Privacy · Finance subject to status</span></div>
+  </div>
+</footer>
+
+<section class="spec">
+  <div class="wrap">
+    <p class="eyebrow">Direction 1 · archetype: minimal-airy</p>
+    <h2 style="margin-top:.6rem">"Plain Answer"</h2>
+    <div class="grid2">
+      <div>
+        <p><strong>Concept.</strong> The whole site behaves like the quote it sells: the first of the six questions sits <em>inside the hero</em>, so a visitor is already answering before they have read a paragraph. White ground, one copper accent (copper is the metal of heating — pipes, cylinders, flue liners — so the single colour is trade-owned rather than fintech-borrowed), and a product-photography grade that isolates the boiler on a paper ground exactly the way Heatable/BOXT do — but with the price set in a characterful grotesk at 48px, tabular figures, "fitted, inc. VAT" always attached. The <strong>price ticket</strong> (huge number · what's-in-it list · a guarantee year set as big as the price) and the <strong>Answer → Pick → Fit rail</strong> (hairline with numbered stops) are the two devices; the wordmark's seven peaks double as a radiator-fin profile. Paste this on a plumber or roofer and the "1 of 6" hero starter and the ticket-with-guarantee-years stop making sense — the device only exists because boilers are a fixed-price product with a warranty length buyers compare.</p>
+        <p><strong>Type pairing.</strong> Display <code>@fontsource-variable/bricolage-grotesque</code> (opsz 96 at hero, 24–30 in cards; weight 500–600, tracking −0.03em) · Body <code>@fontsource-variable/dm-sans</code> (400/500/600). Bricolage's slightly wonky terminals keep the white space from feeling clinical; DM Sans keeps forms and tickets legible with tabular numerals.</p>
+        <p><strong>Motion.</strong> Chips fill with the soft copper tint on select (200 ms); tickets rise 4 px on hover; the rail's numbered stops paint in sequence on scroll (staggered 90 ms). Everything is opacity/transform only; collapses to static under reduced motion.</p>
+      </div>
+      <div>
+        <div style="overflow-x:auto"><table id="tokens" aria-label="Palette with contrast ratios">
+          <thead><tr><th>Token</th><th>Hex</th><th>Pair</th><th>Ratio</th><th>AA</th></tr></thead>
+          <tbody></tbody></table></div><!--tbl-->
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // WCAG contrast — copied from _kit/src/lib/contrast.ts
+  const hexToRgb=h=>{const n=parseInt(h.replace('#',''),16);return[(n>>16)&255,(n>>8)&255,n&255]};
+  const ch=c=>{const s=c/255;return s<=0.03928?s/12.92:((s+0.055)/1.055)**2.4};
+  const lum=h=>{const[r,g,b]=hexToRgb(h);return .2126*ch(r)+.7152*ch(g)+.0722*ch(b)};
+  const cr=(a,b)=>{const x=lum(a),y=lum(b);const[hi,lo]=x>=y?[x,y]:[y,x];return(hi+.05)/(lo+.05)};
+  const rows=[
+    ['ink','#14161a','on bg #ffffff',4.5],['ink','#14161a','on surface-2 #f7f5f1',4.5],['ink-2','#3f444c','on bg #ffffff',4.5],
+    ['ink-3','#5b6068','on bg #ffffff',4.5],['ink-3','#5b6068','on surface-2 #f7f5f1',4.5],['ink-3','#5b6068','on surface-3 #efece6',4.5],
+    ['accent (copper)','#b1461b','on bg #ffffff',4.5],['accent','#b1461b','on surface-2 #f7f5f1',4.5],['accent-ink','#ffffff','on accent #b1461b',4.5],
+    ['accent-ink','#ffffff','on accent-hover #a03f17',4.5],['accent','#b1461b','on accent-soft #f6e7de',4.5],['ink','#14161a','on accent-soft #f6e7de',4.5],
+    ['line-strong (UI)','#8a8f97','on bg #ffffff',3],['dark-ink','#f4f2ee','on dark #15181c',4.5],['dark-ink-2','#b3b8c0','on dark #15181c',4.5],['dark-ink','#f4f2ee','on dark-2 #1f2328',4.5]
+  ];
+  const tb=document.querySelector('#tokens tbody');
+  for(const[name,fg,pair,min]of rows){const bg=pair.split(' ').pop();const r=cr(fg,bg);const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${name}</td><td><span class="sw" style="background:${fg}"></span>${fg}</td><td>${pair}</td><td>${r.toFixed(2)}:1</td><td class="${r>=min?'pass':'fail'}">${r>=min?'pass':'FAIL'} (${min})</td>`;tb.appendChild(tr)}
+</script>
+</body>
+</html>

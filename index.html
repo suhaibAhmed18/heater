@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f2c49" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Route metadata (<title>, description, canonical, OG, JSON-LD) is rendered by
+         src/components/system/Meta.tsx and hoisted by React 19; do not add it here. -->
+    <!-- LCP font: Barlow 700 (latin) carries the hero h1; 600 carries the nav and buttons
+         immediately under it. Hashes are content-derived — re-check dist/assets/ after any
+         font-package bump. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/assets/barlow-latin-700-normal-A9pxMQ4z.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/assets/barlow-latin-600-normal-DILqtrty.woff2"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
